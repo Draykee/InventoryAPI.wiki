@@ -3,15 +3,15 @@
 Since Version 1.3 a Router has been implemented. Classes deriving from McGui can be accessed through a URL. With the help of query requests, even methods can be executed. This makes it very easy to Navigate between different GUIs.
 
 ## A routed GUI
-1. At first a Class needs to be created extending from McGui. A **No-Args-Constructor** is **required**!
-2. Use the _@Route_ Annotation to set the URI as a String
-3. Now Overload the draw() method from McGui to generate variable Layouts per player, or just initialize the Layout in the super constructor (for static content)
-4. Register the GUI at the Router
+1. At first a Class needs to be created extending from `McGui`. A **No-Args-Constructor** is **required**!
+2. Use the `@Route` Annotation to set the URI for a GUI as a String
+3. Now Overload the `draw()` method from `McGui `to generate **variable** Layouts per player, or just initialize the Layout in the **super constructor (for static content)**
+4. **Register** the GUI at the Router
 
 ## A Query
 1. Create a method anywhere inside the class. Private methods are recommended.
-2. Annotate the method with __@Query(args="queryParameter")__ and add a QueryParameter at the same position. It's also recommended to use the same name
-3. Execute a internal Query with a _query()_ method call, or append _?queryParamerter1=1&queryParameter2=2_... during _Navigation.getInstance().push( );_ call.
+2. Annotate the method with `@Query(args="queryParameter")` and add a `QueryParameter` typed parameter at the same position. It's also recommended to use the same name. An example for more query parameters: `@Query(args={"first","second","third"})` requires a method like `private void demo(QueryParameter first, QueryParameter second, QueryParameter third){...}`
+3. Execute a internal Query with a `query(queryString)` method call, or append `?queryParamerter1=1&queryParameter2=Example..` during `Navigation.getInstance().push( "/any/gui/route?$(queryString)" );` call.
 
 ### Example of a routed GUI with Querymethod
 ```
