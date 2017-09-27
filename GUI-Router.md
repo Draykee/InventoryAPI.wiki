@@ -31,8 +31,8 @@ public class LanguageList extends McGui {
         for ( Language language : Dictionary.getInstance().getLanguages() ) {
             //Create a GUIPageButton being able to call a query when clicked
             //A GUIPageButton will use the Navigation (no internal query), so a new instance will be created
-            GUIPageButton lbl = new GUIPageButton( ChatColor.GOLD + language.getLanguageName(), Material.BOOK, "/languages?lang=" + language.getLanguageKey() );
-            lbl.addDescription( "\"" + language.getLanguageKey() + "\"" );
+            GUIPageButton lbl = new GUIPageButton( language.getName(), Material.BOOK, "/languages?lang=" + language.getKey() );
+            lbl.addDescription( "\"" + language.getKey() + "\"" );
             //Add GUIPageButton
             result.add( lbl );
         }
