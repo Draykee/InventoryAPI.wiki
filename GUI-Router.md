@@ -22,7 +22,12 @@ public class LanguageList extends McGui {
         super( TranslatorPlugin.getInstance(), "Languages", 
                new ListLayout( TranslatorPlugin.getInstance(), getElements(), 
                                round( Dictionary.getInstance().getLanguages().size() ) / 9 ) );
-        query("?lang=de"); //An internal query call that calls the query method of this instance!
+    }
+
+    private void demo()
+    {
+       //An internal query call that calls the query method of this instance!
+       query("?lang=de"); 
     }
 
    /**
