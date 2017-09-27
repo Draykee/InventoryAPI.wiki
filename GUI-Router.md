@@ -14,7 +14,7 @@ Since Version 1.3 a Router has been implemented. Classes deriving from McGui can
 3. Execute a internal Query with a `query(queryString)` method call, or append `?queryParamerter1=1&queryParameter2=Example..` during `Navigation.getInstance().push( "/any/gui/route?$(queryString)" );` call.
 
 ### Example of a routed GUI with Querymethod
-```
+```java
 @Route(value = "/languages")
 public class LanguageList extends McGui {
 
@@ -65,7 +65,7 @@ public class LanguageList extends McGui {
 ```
 
 ### Register a GUI
-```
+```java
 public class TranslatorPlugin extends JavaPlugin {
 
     @Getter
